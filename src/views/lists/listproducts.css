@@ -26,3 +26,8 @@
     font-size: 30px;
     
 }
+.list-status {
+    color: var(--off-white);
+    text-align: center;
+    padding: 3rem 1rem;
+}
