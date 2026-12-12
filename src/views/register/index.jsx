@@ -1,107 +1,76 @@
-
 import { AxiosError } from "axios";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import React from "react";
+import { Link, useNavigate } from "react-router-dom";
 import blogFetch from "../../axios/config";
-import ecoelektLogo from "../../assets/logo/ecoelekt.logo.svg";
-import Message from "../../components/message/Message";
+import AuthLayout from "../../components/auth/AuthLayout";
+import PillInput from "../../components/auth/PillInput";
+import registerIllustration from "../../assets/figma/register-electivire.png";
 
 function Regiteruser() {
-  const { register, handleSubmit } = useForm();
-  const [error, setError] = useState("");
-
+  const navigate = useNavigate();
+  const { register, handleSubmit, formState } = useForm();
+  const [errors, setErrors] = useState([]);
 
   const onSubmit = async (values) => {
-    console.log("Values: ", values);
-    setError("");
- 
-
+    setErrors([]);
     try {
       const response = await blogFetch.post("user/register", values);
-      console.log("Response: ", response);
-     alert(response.data.message) 
-    
+      navigate("/login", { state: { message: `${response.data.message} Agora faça o login.` } });
     } catch (err) {
       if (err instanceof AxiosError) {
-        let errResponse = JSON.parse(err.response.request.responseText);
-
-
-      if (errResponse.errors && errResponse.errors.length > 0) {
-   
-        errResponse.errors.forEach(error => {
-   
-        let mensagemDeErro = error.msg;
-        // @ts-ignore
-        setError( <Message value2={mensagemDeErro}/>) ;
-       
-       ;})}
-     } else if (err instanceof Error) {
-          setError(err.message);
+        const data = err.response?.data;
+        if (data?.errors?.length) {
+          setErrors(data.errors.map((e) => e.msg));
+        } else {
+          setErrors([data?.message || "Não foi possível conectar ao servidor."]);
+        }
+      } else if (err instanceof Error) {
+        setErrors([err.message]);
       }
-       console.log("Error: ", err);
-     
     }
   };
+
   return (
-    <div className="logo-login">
-      <img id="ecoelekt-logo-login" src={ecoelektLogo} alt="ecoelekt-logo" />
-      <div className="space-login">
-        <form className="" onSubmit={handleSubmit(onSubmit)}>
-          <h2>REGISTRAR-SE</h2>
-          <input type="hidden" name="remember" defaultValue="true" />
-          <div>
-              <label htmlFor="name" className="">
-                NOME
-              </label>
-              <input
-                  {...register('name')}
-                  id="name"
-                  name="name"
-                  type="text"
-                  required
-                   placeholder="usuario123"
-                  className=""  
-              />
-            </div>
-          <div className="">
-            <label htmlFor="email-address" className="">
-              EMAIL
-            </label>
-            <input
-              {...register("email")}
-              id="email-address"
-              name="email"
-              type="email"
-              autoComplete="email"
-              required
-              className=""
-              placeholder="usuario@gmail.com"
-            />
+    <AuthLayout title="Criar usuário" image={registerIllustration} imageVariant="register">
+      <form className="auth-form" onSubmit={handleSubmit(onSubmit)} noValidate>
+        <PillInput {...register("name")} id="name" label="Nome" type="text" autoComplete="name" placeholder="Exemplo" required />
+        <PillInput
+          {...register("email")}
+          id="email-address"
+          label="Email"
+          type="email"
+          autoComplete="email"
+          placeholder="Exemplo"
+          required
+        />
+        <PillInput
+          {...register("password")}
+          id="password"
+          label="Senha"
+          type="password"
+          autoComplete="new-password"
+          placeholder="Exemplo"
+          required
+        />
+
+        {errors.length > 0 && (
+          <div className="auth-feedback auth-feedback--error" role="alert">
+            {errors.map((msg) => (
+              <div key={msg}>{msg}</div>
+            ))}
           </div>
-          <div>
-            <label htmlFor="password" className="">
-              SENHA
-            </label>
-            <input
-              {...register("password")}
-              id="password"
-              name="password"
-              type="password"
-              autoComplete="current-password"
-              required
-              className=""
-              placeholder="Password"
-            />
-          </div>
-         
-          <div>
-            <button>Registrar</button>
-          </div>
-        </form>
-        {error && <p className="error">{error}</p>}
-      </div>
-    </div>
+        )}
+
+        <button className="figma-button" type="submit" disabled={formState.isSubmitting}>
+          Criar
+        </button>
+
+        <p className="auth-switch">
+          Já tem conta? <Link to="/login">Fazer login</Link>
+        </p>
+      </form>
+    </AuthLayout>
   );
 }
 
