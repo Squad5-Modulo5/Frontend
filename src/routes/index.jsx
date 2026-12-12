@@ -5,7 +5,7 @@ import Login from "../views/login";
 import Private from "../views/private";
 
 import React from "react";
-import SectionCalculate from "../components/sections/sectionCalculate.jsx";
+import Calculator from "../views/calculator/index.jsx";
 
 import AuthOutlet from "@auth-kit/react-router/AuthOutlet";
 import Regiteruser from "../views/register/index.jsx";
@@ -20,7 +20,7 @@ const RoutesApp = () => {
     <Routes>
     <Route path="/" element={<Layout />}>
       <Route path={'/'} element={<Home/>}/>
-      <Route path={'/calculate' } element={<SectionCalculate/>}/>
+      <Route path={'/calculate' } element={<Calculator/>}/>
     </Route>
       <Route path={'/register'} element={<Regiteruser/>}/>
       <Route path={'/login' } element={<Login/>}/>

@@ -1,0 +1,312 @@
+// Tela "calculator" — Figma frames 118:99 (vazia), lista 118:136 e modal 118:132.
+// --u = 1px do Figma (tela de 1728px), definido também em _auth.scss.
+
+.calculator-page {
+  --u: clamp(0.6px, calc(100vw / 1728), 1px);
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background-color: var(--backgroud-color-blue); // #244878
+  padding: calc(255 * var(--u)) 1rem 4rem;
+  font-family: "Silkscreen", sans-serif;
+  font-weight: 700;
+}
+
+// IMG_1337: left 944, top -93, 1352×1352
+.calculator-illustration {
+  position: absolute;
+  left: calc(944 * var(--u));
+  top: calc(-93 * var(--u));
+  width: calc(1352 * var(--u));
+  height: calc(1352 * var(--u));
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+.calculator-card {
+  position: relative;
+  z-index: 1;
+  width: min(calc(997 * var(--u)), 100%);
+  margin: 0 auto;
+  border-radius: calc(56 * var(--u));
+  background-color: var(--backgroud-color2-blue); // #003478
+}
+
+.calculator-card__header {
+  height: calc(91 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  h1 {
+    margin: 0;
+    color: #fff;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: calc(28.36 * var(--u));
+    text-transform: uppercase;
+  }
+}
+
+.calculator-card__body {
+  min-height: calc(516 * var(--u));
+  border-radius: calc(56 * var(--u));
+  background-color: #d9d9d9;
+  padding: calc(40 * var(--u)) calc(54.5 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(28 * var(--u));
+}
+
+.calculator-list {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: calc(20 * var(--u));
+}
+
+// Linha de item: barra cinza #8a8a8a, nome em #c1c1c1 e lápis à direita
+.calculator-item {
+  display: flex;
+  align-items: center;
+  gap: calc(24 * var(--u));
+  min-height: calc(95 * var(--u));
+  padding: 0 calc(28 * var(--u)) 0 calc(36 * var(--u));
+  border-radius: calc(28 * var(--u));
+  background-color: #8a8a8a;
+  color: #c1c1c1;
+  font-size: calc(37 * var(--u));
+  text-transform: uppercase;
+}
+
+.calculator-item__name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calculator-item__kwh {
+  flex: 0 0 auto;
+  font-size: calc(24 * var(--u));
+  color: #e8e8e8;
+}
+
+.calculator-item__edit {
+  flex: 0 0 auto;
+  display: flex;
+  padding: 4px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+
+  img {
+    // o SVG mantém 50×50.26; só escalamos o tamanho exibido
+    width: calc(50 * var(--u));
+    height: auto;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background-color: rgba(255, 255, 255, 0.15);
+  }
+}
+
+// "Add iten" — texto cinza #bbb clicável
+.calculator-add {
+  padding: 0.25rem 0.75rem;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  // Figma usa #bbb; escurecido para ficar legível sobre o cinza #d9d9d9
+  color: #8a8a8a;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: calc(28.36 * var(--u));
+  text-transform: uppercase;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--backgroud-color2-blue);
+    background: transparent;
+  }
+}
+
+// "TOTAL: 00KHs | R$000,00" — Figma usa #bababa; escurecido para ter contraste
+.calculator-total {
+  margin: 0;
+  color: #8a8a8a;
+  font-family: inherit;
+  font-size: calc(37 * var(--u));
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.calculator-tariff.pill-input {
+  width: auto;
+  height: calc(57 * var(--u));
+
+  .pill-input__label {
+    min-width: 0;
+    font-size: calc(22 * var(--u));
+  }
+
+  .pill-input__field {
+    width: 7ch;
+    font-size: calc(22 * var(--u));
+  }
+}
+
+// ---------- Modal "Adicionar item" ----------
+.modal-backdrop-eco {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: rgba(0, 20, 50, 0.55);
+}
+
+.modal-card {
+  position: relative;
+  width: min(calc(910 * var(--u)), 100%);
+  border-radius: calc(21 * var(--u));
+  background-color: #e8e8e8;
+  padding: calc(34 * var(--u)) calc(99 * var(--u)) calc(60 * var(--u));
+  font-family: "Silkscreen", sans-serif;
+  font-weight: 700;
+}
+
+.modal-card__close {
+  position: absolute;
+  top: calc(12 * var(--u));
+  right: calc(18 * var(--u));
+  padding: 0 0.4rem;
+  border: none;
+  background: transparent;
+  color: #9d9d9d;
+  font-family: Arial, sans-serif;
+  font-size: calc(44 * var(--u));
+  line-height: 1;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--backgroud-color2-blue);
+    background: transparent;
+  }
+}
+
+.modal-card__title {
+  margin: 0 0 calc(32 * var(--u));
+  color: #959595;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: calc(20 * var(--u));
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.modal-card__form {
+  display: flex;
+  align-items: flex-end;
+  gap: calc(60 * var(--u));
+}
+
+.modal-card__fields {
+  // Figma: campos de 517px, 60px de espaço e botão de 136px
+  flex: 0 1 calc(517 * var(--u));
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(16 * var(--u));
+
+  .pill-input {
+    height: calc(57 * var(--u));
+    border-radius: calc(17 * var(--u));
+  }
+
+  .pill-input__label {
+    min-width: calc(141 * var(--u));
+    border-radius: calc(17 * var(--u));
+    font-size: calc(25.5 * var(--u));
+  }
+
+  .pill-input__field {
+    font-size: calc(25.5 * var(--u));
+  }
+}
+
+.modal-card__actions {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.figma-button--small {
+  min-width: calc(136 * var(--u));
+  height: calc(47.4 * var(--u));
+  border-radius: calc(10.3 * var(--u));
+  font-size: calc(25.6 * var(--u));
+}
+
+.modal-card__delete {
+  padding: 0.2rem 0.5rem;
+  border: none;
+  background: transparent;
+  color: #a11a1a;
+  font-family: inherit;
+  font-size: max(12px, calc(18 * var(--u)));
+  text-decoration: underline;
+
+  &:hover {
+    background: transparent;
+    color: #6d0f0f;
+  }
+}
+
+.modal-card__error {
+  margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .calculator-page {
+    --u: 0.6px;
+    padding-top: 96px;
+  }
+
+  .calculator-card {
+    width: 100%;
+  }
+
+  .calculator-illustration {
+    opacity: 0.35;
+    left: auto;
+    right: -40%;
+  }
+
+  .modal-card {
+    --u: 0.6px;
+    padding: 1.5rem 1rem;
+  }
+
+  .modal-card__form {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.25rem;
+  }
+
+  .modal-card__fields {
+    flex: none;
+  }
+}
