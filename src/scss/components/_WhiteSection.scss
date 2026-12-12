@@ -51,8 +51,9 @@ p {
 /* Apenas para telas maiores que 1000px */
 @media (min-width: 1001px) {
     .paragraph {
-        width: 700px;
-        /* Largura fixa apenas em telas grandes */
+        width: 100%;
+        max-width: 700px;
+        /* Limita a largura sem estourar a coluna */
         margin: 0 auto;
         /* Centraliza o bloco */
     }
@@ -134,6 +135,8 @@ p {
     border-top-left-radius: 15px;
     border-top-right-radius: 15px;
     box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+    /* espaço para a próxima seção, que sobe 20px por cima desta */
+    padding-bottom: 4rem;
 }
 
 

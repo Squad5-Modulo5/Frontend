@@ -1,15 +1,36 @@
+import { useContext } from "react";
+import { Outlet, useNavigate } from "react-router-dom";
+import useSignOut from "react-auth-kit/hooks/useSignOut";
 import Footer from "../footer/footer";
 import Header from "../header/header";
-import { Outlet } from "react-router-dom";
+import { UserContext } from "../../context/user";
+
 export default function Layout() {
+  const { user } = useContext(UserContext);
+  const signOut = useSignOut();
+  const navigate = useNavigate();
 
-    return (
-        <>
-            <Header link1={`/`} link2={`/calculate`} home={"Home"} calculate={"Cauculadora"} butonlink={`/login`} name={`login`} />
-            <Outlet />
-            <Footer/>
-        </>
-    )
+  const links = [
+    { to: "/", label: "Home" },
+    { to: "/calculate", label: "Calculadora" },
+    ...(user ? [{ to: "/dashboard", label: "Painel" }] : []),
+  ];
 
+  const action = user
+    ? {
+        label: "Sair",
+        onClick: () => {
+          signOut();
+          navigate("/");
+        },
+      }
+    : { label: "Login", to: "/login" };
 
+  return (
+    <>
+      <Header links={links} action={action} />
+      <Outlet />
+      <Footer />
+    </>
+  );
 }

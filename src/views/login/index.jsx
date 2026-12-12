@@ -1,98 +1,85 @@
 import "./longin.css";
 import { AxiosError } from "axios";
 import { useState } from "react";
-import blogFetch from "../../axios/config";
 import { useForm } from "react-hook-form";
-import ecoelektLogo from "../../assets/logo/ecoelekt.logo.svg";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import useSignIn from "react-auth-kit/hooks/useSignIn";
+import blogFetch from "../../axios/config";
+import AuthLayout from "../../components/auth/AuthLayout";
+import PillInput from "../../components/auth/PillInput";
+import loginIllustration from "../../assets/pokemons/eletric_pokemon (3).png";
 
 function Login() {
   const navigate = useNavigate();
-  const { register, handleSubmit } = useForm();
+  const location = useLocation();
+  const { register, handleSubmit, formState } = useForm();
   const [error, setError] = useState("");
   const signIn = useSignIn();
+  // Mensagem enviada pela tela de cadastro depois de criar a conta
+  const successMessage = location.state?.message;
 
   const onSubmit = async (values) => {
-    console.log("Values: ", values);
     setError("");
-
     try {
       const response = await blogFetch.post("/user/login", values);
-      console.log("Response: ", response.data.message );
-      
-      // Save token using react-auth-kit's signIn function
-      const result = signIn({
-        auth: {
-            token: response.data.token,
-            type: "x-access-token"
-        },
-        userState: {
-            name: response.data.name,
-            uid: response.data.id
-        }
-    })
-      if (result) {
-        alert(response.data.message);
-        navigate("/private");
+      const ok = signIn({
+        auth: { token: response.data.token, type: "Bearer" },
+        userState: { name: response.data.name, uid: response.data.id },
+      });
+      if (ok) {
+        navigate("/dashboard");
       } else {
-        setError("Failed to sign in");
+        setError("Não foi possível entrar. Tente novamente.");
       }
     } catch (err) {
       if (err instanceof AxiosError) {
-        setError(err.response?.data.message);
+        const data = err.response?.data;
+        setError(data?.errors?.[0]?.msg || data?.message || "Não foi possível conectar ao servidor.");
       } else if (err instanceof Error) {
         setError(err.message);
       }
-      console.log("Error: ", err);
     }
   };
 
   return (
-    <div className="logo-login">
-      <img id="ecoelekt-logo-login" src={ecoelektLogo} alt="ecoelekt-logo" />
-      <div className="space-login">
-        <form className="" onSubmit={handleSubmit(onSubmit)}>
-          <h2>FAZER LOGIN</h2>
-          <input type="hidden" name="remember" defaultValue="true" />
-          <div className="">
-            <label htmlFor="email-address" className="">
-              EMAIL
-            </label>
-            <input
-              {...register("email")}
-              id="email-address"
-              name="email"
-              type="email"
-              autoComplete="email"
-              required
-              className=""
-              placeholder="Email address"
-            />
-          </div>
-          <div>
-            <label htmlFor="password" className="">
-              SENHA
-            </label>
-            <input
-              {...register("password")}
-              id="password"
-              name="password"
-              type="password"
-              autoComplete="current-password"
-              required
-              className=""
-              placeholder="Password"
-            />
-          </div>
-          {error && <p className="error">{error}</p>}
-          <div>
-            <button>LOGIN</button>
-          </div>
-          <h2>não se regristou ainda <Link to={`/register`}>Registre-se</Link></h2>
-        </form>
-      </div>
-    </div>
+    <AuthLayout title="Fazer login" image={loginIllustration} imageVariant="login">
+      <form className="auth-form" onSubmit={handleSubmit(onSubmit)} noValidate>
+        {successMessage && !error && <p className="auth-feedback auth-feedback--success">{successMessage}</p>}
+
+        <PillInput
+          {...register("email")}
+          id="email-address"
+          label="Email"
+          type="email"
+          autoComplete="email"
+          placeholder="Exemplo"
+          required
+        />
+        <PillInput
+          {...register("password")}
+          id="password"
+          label="Senha"
+          type="password"
+          autoComplete="current-password"
+          placeholder="Exemplo"
+          required
+        />
+
+        {error && (
+          <p className="auth-feedback auth-feedback--error" role="alert">
+            {error}
+          </p>
+        )}
+
+        <button className="figma-button" type="submit" disabled={formState.isSubmitting}>
+          Login
+        </button>
+
+        <p className="auth-switch">
+          Ainda não tem conta? <Link to="/register">Criar usuário</Link>
+        </p>
+      </form>
+    </AuthLayout>
   );
 }
 

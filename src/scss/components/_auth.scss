@@ -1,0 +1,238 @@
+// Telas de Login e Criar usuário — Figma "ecoelekt" (frames 22:246 e 22:167).
+// As medidas do Figma são para uma tela de 1728px. --u vale 1px do Figma
+// e encolhe proporcionalmente em telas menores (mínimo de 0.6px).
+
+@font-face {
+  font-family: "Silkscreen";
+  font-weight: 700;
+  src: url("/fonts/Silkscreen/Silkscreen-Bold.ttf") format("truetype");
+}
+
+.auth-page,
+.pill-input,
+.modal-card {
+  --u: clamp(0.6px, calc(100vw / 1728), 1px);
+}
+
+.auth-page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background-color: var(--backgroud-color-blue); // #244878
+  display: flex;
+  align-items: flex-start;
+}
+
+// Ilustração grande, cortada pela borda da tela como no Figma
+.auth-illustration {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  // quadro quadrado recortado, como o "object-cover" do Figma
+  object-fit: cover;
+
+  &--login {
+    // IMG_1334: left 377, top -17, 1667×1667 num frame de 1728×1117
+    left: calc(377 * var(--u));
+    top: calc(-17 * var(--u));
+    width: calc(1667 * var(--u));
+    height: calc(1667 * var(--u));
+  }
+
+  &--register {
+    // IMG_1336: left 685, top -76, 1337×1337
+    left: calc(685 * var(--u));
+    top: calc(-76 * var(--u));
+    width: calc(1337 * var(--u));
+    height: calc(1337 * var(--u));
+  }
+}
+
+.auth-symbol {
+  position: absolute;
+  top: calc(67 * var(--u));
+  right: calc(62 * var(--u));
+  width: calc(41.5 * var(--u));
+}
+
+.auth-card {
+  position: relative;
+  z-index: 1;
+  margin: calc(182 * var(--u)) 0 4rem calc(111 * var(--u));
+  width: calc(682 * var(--u));
+  border-radius: calc(53 * var(--u));
+  background-color: var(--backgroud-color2-blue); // #003478
+  font-family: "Silkscreen", sans-serif;
+  font-weight: 700;
+}
+
+.auth-card__header {
+  height: calc(80 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-card__logo {
+  height: calc(30 * var(--u));
+}
+
+.auth-card__body {
+  background-color: #d9d9d9;
+  border-radius: calc(53 * var(--u));
+  padding: calc(28 * var(--u)) calc(40 * var(--u)) calc(44 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(30 * var(--u));
+}
+
+.auth-card__title {
+  margin: 0 0 calc(10 * var(--u));
+  color: #02592f;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: calc(30 * var(--u));
+  text-transform: uppercase;
+}
+
+.auth-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(30 * var(--u));
+}
+
+// Campo "pílula": rótulo azul + barra cinza
+.pill-input {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  height: calc(67 * var(--u));
+  min-height: 40px;
+  border-radius: calc(20 * var(--u));
+  background-color: #bababa;
+  overflow: hidden;
+  font-family: "Silkscreen", sans-serif;
+  font-weight: 700;
+
+  &:focus-within {
+    outline: 3px solid var(--primary-color-yellow);
+    outline-offset: 2px;
+  }
+}
+
+.pill-input__label {
+  flex: 0 0 auto;
+  min-width: calc(166 * var(--u));
+  margin: 0;
+  padding: 0 calc(29 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: calc(20 * var(--u));
+  background-color: var(--secondary-color-blue); // #0055c4
+  color: #fff;
+  font-size: calc(30 * var(--u));
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pill-input__field {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  padding: 0 calc(29 * var(--u));
+  color: #1f1f1f;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: calc(30 * var(--u));
+
+  &::placeholder {
+    color: #a5a5a5;
+    text-transform: uppercase;
+  }
+
+  &:focus {
+    outline: none;
+  }
+}
+
+// Botão amarelo do Figma ("login" / "criar")
+.figma-button {
+  min-width: calc(223 * var(--u));
+  height: calc(78 * var(--u));
+  min-height: 40px;
+  padding: 0 calc(27 * var(--u));
+  border: none;
+  border-radius: calc(17 * var(--u));
+  background-color: #fc0;
+  color: var(--backgroud-color2-blue);
+  font-family: "Silkscreen", sans-serif;
+  font-weight: 700;
+  font-size: calc(42 * var(--u));
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+
+  &:hover:not(:disabled) {
+    background-color: var(--backgroud-color2-blue);
+    color: #fc0;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+}
+
+.auth-feedback {
+  width: 100%;
+  margin: 0;
+  padding: 0.6rem 1rem;
+  border-radius: 12px;
+  font-family: "Silkscreen", sans-serif;
+  font-size: max(14px, calc(20 * var(--u)));
+  text-align: center;
+
+  &--error {
+    background-color: #fde2e2;
+    color: #a11a1a;
+  }
+
+  &--success {
+    background-color: #e3f4d0;
+    color: #025930;
+  }
+}
+
+.auth-switch {
+  margin: 0;
+  color: #02592f;
+  font-family: "Silkscreen", sans-serif;
+  font-size: max(13px, calc(20 * var(--u)));
+  text-align: center;
+
+  a {
+    color: var(--secondary-color-blue);
+  }
+}
+
+// Celular: cartão centralizado e ilustração ao fundo, mais discreta
+@media (max-width: 768px) {
+  .auth-page {
+    --u: 0.6px;
+    justify-content: center;
+  }
+
+  .auth-card {
+    width: min(92vw, 460px);
+    margin: 96px auto 3rem;
+  }
+
+  .auth-illustration {
+    opacity: 0.35;
+  }
+}
