@@ -5,7 +5,7 @@ import axios from "axios";
  // const { 'nextauth.token'
   const blogFetch = axios.create({
     
-    baseURL: 'https://ecoelektbackend.onrender.com',
+    baseURL: import.meta.env.VITE_API_URL || 'https://ecoelektbackend.onrender.com',
     
     headers:{
         "Content-type":"application/json"
