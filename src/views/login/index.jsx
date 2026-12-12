@@ -27,7 +27,7 @@ function Login() {
         userState: { name: response.data.name, uid: response.data.id },
       });
       if (ok) {
-        navigate("/private");
+        navigate("/dashboard");
       } else {
         setError("Não foi possível entrar. Tente novamente.");
       }

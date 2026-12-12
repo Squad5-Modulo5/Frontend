@@ -5,10 +5,11 @@ import PillInput from "../auth/PillInput";
 
 // Modal "Adicionar item" do Figma (nó 118:132): 4 campos em pílula,
 // botão "criar" amarelo e "X" para fechar.
-export default function ItemModal({ item, error, onSubmit, onDelete, onClose }) {
+// title permite trocar o texto ("Adicionar aparelho"); categories mostra o campo de categoria.
+export default function ItemModal({ item, error, onSubmit, onDelete, onClose, title = "Adicionar item", categories }) {
   const editing = Boolean(item);
   const { register, handleSubmit, formState, setFocus } = useForm({
-    defaultValues: item ?? { name: "", power: "", duration: "", days: "30" },
+    defaultValues: item ?? { name: "", category: categories?.[0] ?? "", power: "", duration: "", days: "30" },
   });
 
   useEffect(() => {
@@ -27,12 +28,21 @@ export default function ItemModal({ item, error, onSubmit, onDelete, onClose }) 
           ×
         </button>
         <h2 id="item-modal-title" className="modal-card__title">
-          {editing ? "Editar item" : "Adicionar item"}
+          {editing ? "Editar item" : title}
         </h2>
 
         <form className="modal-card__form" onSubmit={handleSubmit(onSubmit)}>
           <div className="modal-card__fields">
             <PillInput {...register("name", { required: true })} id="item-name" label="Nome" placeholder="Geladeira" required />
+            {categories && (
+              <PillInput as="select" {...register("category", { required: true })} id="item-category" label="Tipo" required>
+                {categories.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </PillInput>
+            )}
             <PillInput
               {...register("power", number)}
               id="item-power"
@@ -55,12 +65,13 @@ export default function ItemModal({ item, error, onSubmit, onDelete, onClose }) 
               required
             />
             <PillInput
-              {...register("days", number)}
+              {...register("days", { ...number, max: 31 })}
               id="item-days"
-              label="Dias"
+              label="Dias/mês"
               type="number"
               step="1"
               min="0"
+              max="31"
               placeholder="30"
               required
             />

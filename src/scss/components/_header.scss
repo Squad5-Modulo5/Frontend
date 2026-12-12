@@ -81,3 +81,29 @@
         border-radius: 0px 0px 20px 20px;
     }
 }
+// Link da página atual em verde (como "Home" no Figma)
+.header-links .nav-link.active {
+    color: var(--primary-color-green);
+}
+
+// Botão da direita: "Login" ou "Sair"
+.header-action {
+    padding: 0.35rem 1rem;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--primary-color-yellow);
+    color: var(--backgroud-color2-blue);
+    font-family: "Silkscreen", sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+
+    &:hover,
+    &:focus-visible {
+        background-color: var(--primary-color-green);
+        color: var(--backgroud-color2-blue);
+    }
+}

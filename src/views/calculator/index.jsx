@@ -5,21 +5,19 @@ import ItemModal from "../../components/calculator/ItemModal";
 import PillInput from "../../components/auth/PillInput";
 import editIcon from "../../assets/icons/edit.svg";
 import calculatorIllustration from "../../assets/pokemons/eletric_pokemonsecond.png";
+import { brl, getTariff, kwh, setTariff } from "../../utils/energy";
 
 // Tela "calculator" do Figma (frames 118:99 / 118:35 e lista 118:136).
 // Os itens ficam salvos no navegador; o consumo de cada um é calculado pelo backend.
 const STORAGE_KEY = "ecoelekt:calculator";
-const DEFAULT_TARIFF = 0.8; // R$ por kWh — o usuário pode alterar
 
-const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
-const kwh = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
-
+// A tarifa é compartilhada com o Painel (utils/energy)
 function loadState() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    return { items: saved?.items ?? [], tariff: saved?.tariff ?? DEFAULT_TARIFF };
+    return { items: saved?.items ?? [], tariff: getTariff() };
   } catch {
-    return { items: [], tariff: DEFAULT_TARIFF };
+    return { items: [], tariff: getTariff() };
   }
 }
 
@@ -29,7 +27,8 @@ export default function Calculator() {
   const [modalError, setModalError] = useState("");
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ items, tariff }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ items }));
+    if (Number(tariff) > 0) setTariff(tariff);
   }, [items, tariff]);
 
   const closeModal = useCallback(() => {
